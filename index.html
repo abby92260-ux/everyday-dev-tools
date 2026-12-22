@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free collection of handy browser-based developer utilities.">
+<title>Everyday Dev Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--text:#edf3ff;--muted:#9aa9c2;--accent:#8b9cff;--green:#63d6ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2850 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1120px;margin:auto;padding:34px 24px 22px}.top{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8b9cff,#65d7b2);display:grid;place-items:center;color:#08111e;font-weight:900;font-size:21px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:18px 0 10px;letter-spacing:-.04em}header p{color:var(--muted);max-width:650px;margin:0}
+main{max-width:1120px;margin:auto;padding:10px 24px 60px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0}.search{width:min(100%,360px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;outline:none}.search:focus,textarea:focus,input:focus{border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}.card{background:linear-gradient(180deg,#151f35,#11192a);border:1px solid var(--line);border-radius:17px;padding:19px;min-height:160px;cursor:pointer;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#6577bd}.symbol{width:38px;height:38px;border-radius:11px;background:#263456;display:grid;place-items:center;font-size:19px;margin-bottom:14px}.card h2{font-size:17px;margin:0 0 5px}.card p{color:var(--muted);font-size:13px;margin:0}.tag{display:inline-block;color:var(--green);font-size:11px;font-weight:700;margin-top:15px;text-transform:uppercase;letter-spacing:.08em}
+.workspace{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}.workspace.active{display:block}.workhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.workhead h2{margin:0}.back,button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}.back:hover,button:hover{border-color:var(--accent)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}textarea,input{width:100%;background:#0b1221;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}textarea{min-height:210px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.primary{background:#788cff;color:#08111e;border-color:#788cff;font-weight:800}.output{min-height:110px}.hint{color:var(--muted);font-size:12px;margin-top:9px}.status{color:var(--green);font-size:13px;min-height:20px}footer{max-width:1120px;margin:auto;padding:0 24px 35px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.fields{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.workspace{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">{ }</div><div><div class="eyebrow">A tiny toolbox for big tasks</div><strong>EVERYDAY DEV TOOLS</strong></div></div>
+ <h1>Small tools. <span style="color:var(--accent)">Less busywork.</span></h1>
+ <p>Free, simple utilities that run right in your browser. Your text and data stay on your device.</p>
+</header>
+<main>
+ <div class="toolbar"><div><strong id="count">5 tools</strong><span style="color:var(--muted)"> · Choose a tool to get started</span></div><input class="search" id="search" placeholder="Search tools…" aria-label="Search tools"></div>
+ <section class="grid" id="grid">
+  <article class="card" data-tool="json"><div class="symbol">{ }</div><h2>JSON Formatter</h2><p>Format, validate, and compact JSON data.</p><span class="tag">Data</span></article>
+  <article class="card" data-tool="compare"><div class="symbol">⇄</div><h2>Text Diff</h2><p>Compare two text snippets and spot changes.</p><span class="tag">Text</span></article>
+  <article class="card" data-tool="base64"><div class="symbol">64</div><h2>Base64 Converter</h2><p>Encode text to Base64 or decode it back.</p><span class="tag">Encoding</span></article>
+  <article class="card" data-tool="url"><div class="symbol">↗</div><h2>URL Encoder</h2><p>Encode or decode URL components safely.</p><span class="tag">Web</span></article>
+  <article class="card" data-tool="words"><div class="symbol">Aa</div><h2>Word Counter</h2><p>Count words, characters, and lines instantly.</p><span class="tag">Writing</span></article>
+ </section>
+ <section class="workspace" id="workspace">
+  <div class="workhead"><h2 id="toolTitle">Tool</h2><button class="back" id="back">← All tools</button></div>
+  <div id="toolBody"></div><div class="status" id="status" role="status"></div>
+ </section>
+</main>
+<footer>Made for the open-source community · Runs locally in your browser · No account required</footer>
+<script>
+const $=s=>document.querySelector(s), grid=$('#grid'), workspace=$('#workspace'), body=$('#toolBody'), status=$('#status');
+const names={json:'JSON Formatter',compare:'Text Diff',base64:'Base64 Converter',url:'URL Encoder',words:'Word Counter'};
+const field=(id,label,placeholder='Paste or type here…')=>`<div><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`;
+function openTool(key){grid.style.display='none';$('.toolbar').style.display='none';workspace.classList.add('active');$('#toolTitle').textContent=names[key];status.textContent='';
+let markup='';
+if(key==='json')markup=`${field('source','JSON input')}<div class="actions"><button class="primary" id="format">Format JSON</button><button id="minify">Minify</button><button id="clear">Clear</button></div><label for="result">Result</label><textarea id="result" class="output" readonly placeholder="Your formatted JSON will appear here…"></textarea>`;
+if(key==='compare')markup=`<div class="fields">${field('left','Original text')}${field('right','Updated text')}</div><div class="actions"><button class="primary" id="compare">Compare text</button></div><label for="result">Comparison</label><textarea id="result" class="output" readonly></textarea><p class="hint">A simple line-by-line comparison. Added and removed lines are marked with + and −.</p>`;
+if(key==='base64')markup=`${field('source','Text')}<div class="actions"><button class="primary" id="encode">Encode</button><button id="decode">Decode</button><button id="clear">Clear</button></div><label for="result">Result</label><textarea id="result" class="output" readonly></textarea>`;
+if(key==='url')markup=`${field('source','Text or URL component')}<div class="actions"><button class="primary" id="encode">Encode</button><button id="decode">Decode</button><button id="clear">Clear</button></div><label for="result">Result</label><textarea id="result" class="output" readonly></textarea>`;
+if(key==='words')markup=`${field('source','Your text','Start typing…')}<div class="fields"><div><label>Words</label><input id="wordsCount" readonly value="0"></div><div><label>Characters</label><input id="charsCount" readonly value="0"></div><div><label>Characters (without spaces)</label><input id="noSpaces" readonly value="0"></div><div><label>Lines</label><input id="linesCount" readonly value="0"></div></div>`;
+body.innerHTML=markup;setup(key)}
+function setup(key){const source=$('#source'),result=$('#result');const set=v=>{if(result)result.value=v;status.textContent='Done.'};
+$('#clear')?.addEventListener('click',()=>{source.value='';if(result)result.value='';status.textContent='Cleared.'});
+if(key==='json'){$('#format').onclick=()=>{try{set(JSON.stringify(JSON.parse(source.value),null,2))}catch(e){status.textContent='Invalid JSON: '+e.message}};$('#minify').onclick=()=>{try{set(JSON.stringify(JSON.parse(source.value)))}catch(e){status.textContent='Invalid JSON: '+e.message}}}
+if(key==='base64'){$('#encode').onclick=()=>{try{set(btoa(unescape(encodeURIComponent(source.value))))}catch(e){status.textContent='Could not encode this text.'}};$('#decode').onclick=()=>{try{set(decodeURIComponent(escape(atob(source.value.trim()))))}catch(e){status.textContent='Invalid Base64 input.'}}}
+if(key==='url'){$('#encode').onclick=()=>set(encodeURIComponent(source.value));$('#decode').onclick=()=>{try{set(decodeURIComponent(source.value))}catch(e){status.textContent='Invalid encoded text.'}}}
+if(key==='compare'){$('#compare').onclick=()=>{const a=$('#left').value.split('\n'),b=$('#right').value.split('\n');let out=[];const n=Math.max(a.length,b.length);for(let i=0;i<n;i++){if(a[i]===b[i]){if(a[i]!==undefined)out.push('  '+a[i])}else{if(a[i]!==undefined)out.push('− '+a[i]);if(b[i]!==undefined)out.push('+ '+b[i])}}set(out.join('\n'))}}
+if(key==='words'){const update=()=>{const v=source.value;$('#wordsCount').value=(v.trim().match(/\S+/g)||[]).length;$('#charsCount').value=v.length;$('#noSpaces').value=v.replace(/\s/g,'').length;$('#linesCount').value=v.length?v.split(/\r\n|\r|\n/).length:0};source.addEventListener('input',update);update()}}
+grid.addEventListener('click',e=>{const card=e.target.closest('[data-tool]');if(card)openTool(card.dataset.tool)});
+$('#back').onclick=()=>{workspace.classList.remove('active');grid.style.display='grid';$('.toolbar').style.display='flex';status.textContent=''};
+$('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let visible=0;document.querySelectorAll('.card').forEach(c=>{const show=c.innerText.toLowerCase().includes(q);c.style.display=show?'block':'none';if(show)visible++});$('#count').textContent=visible+' tools'});
+</script>
+</body>
+</html>
